@@ -1,3 +1,4 @@
+
 <?php
 
 $url = $_GET['url'] ?? '';
@@ -15,6 +16,13 @@ if ($url === '') {
 
     $bookingController = new BookingController();
     $bookingController->index();
+
+} elseif ($url === 'patients') {
+
+    require_once __DIR__ . '/../app/Controllers/PatientController.php';
+
+    $patientController = new PatientController();
+    $patientController->index();
 
 } else {
 

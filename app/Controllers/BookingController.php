@@ -4,6 +4,6 @@ class BookingController
 {
     public function index()
     {
-        echo "Page de prise de rendez-vous";
+        require_once __DIR__ . '/../Views/booking/index.php';
     }
 }
