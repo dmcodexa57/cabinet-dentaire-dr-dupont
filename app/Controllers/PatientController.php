@@ -1,31 +1,21 @@
+
 <?php
 
 require_once __DIR__ . '/../Models/Patient.php';
-require_once __DIR__ . '/../../config/Database.php';
+require_once __DIR__ . '/../Models/PatientsManager.php';
+require_once __DIR__ . '/../Helpers/auth.php';
 
 class PatientController
 {
-    private PDO $connexion;
-
-    public function __construct()
-    {
-        $database = new Database();
-        $this->connexion = $database->getConnection();
-    }
     // Afficher la liste des patients
-public function index(): void
-{
-    $patientModel = new Patient(
-        $this->connexion,
-        0,
-        '',
-        '',
-        '',
-        ''
-    );
+    public function index(): void
+    {
+        protegerRole('admin');
 
-    $patients = $patientModel->findAll();
+        $patientsManager = new PatientsManager();
 
-    require_once __DIR__ . '/../Views/patients/index.php';
-}
+        $patients = $patientsManager->findAll();
+
+        require_once __DIR__ . '/../Views/patients/index.php';
+    }
 }

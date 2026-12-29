@@ -30,11 +30,11 @@ $pageTitle = "Liste des patients";
             <tbody>
                 <?php foreach ($patients as $patient): ?>
                     <tr>
-                        <td><?= htmlspecialchars((string) $patient['id']) ?></td>
-                        <td><?= htmlspecialchars($patient['nom']) ?></td>
-                        <td><?= htmlspecialchars($patient['prenom']) ?></td>
-                        <td><?= htmlspecialchars($patient['email']) ?></td>
-                        <td><?= htmlspecialchars($patient['telephone']) ?></td>
+                        <td><?= htmlspecialchars((string) $patient->getId()) ?></td>
+                        <td><?= htmlspecialchars($patient->getNom()) ?></td>
+                        <td><?= htmlspecialchars($patient->getPrenom()) ?></td>
+                        <td><?= htmlspecialchars($patient->getEmail()) ?></td>
+                        <td><?= htmlspecialchars($patient->getTelephone()) ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
